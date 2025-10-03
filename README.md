@@ -1,6 +1,10 @@
-# BloodConnect Olongapo
+# BloodConnect Olongapo - IT ELECTIVE 2 Project
 
 A centralized blood donor communication system connecting donors, hospitals, and the City Health Office in Olongapo City. The system sends urgent email alerts to matching donors during emergencies, tracks donations, and provides real-time analytics.
+
+**Course**: IT ELECTIVE 2  
+**Project Type**: Blood Donation Management System  
+**Technology**: Next.js, TypeScript, Prisma, Tailwind CSS
 
 ## 🩸 Key Features
 
@@ -82,4 +86,4 @@ Ready for deployment on Vercel, Netlify, or any Node.js hosting platform.
 
 ---
 
-**BloodConnect Olongapo** - Saving lives through efficient blood donation coordination. 🩸❤️
+**BloodConnect Olongapo** - IT ELECTIVE 2 Project - Saving lives through efficient blood donation coordination. 🩸❤️
