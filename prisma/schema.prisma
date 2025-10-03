@@ -1,0 +1,133 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum BloodType {
+  A_POSITIVE
+  A_NEGATIVE
+  B_POSITIVE
+  B_NEGATIVE
+  AB_POSITIVE
+  AB_NEGATIVE
+  O_POSITIVE
+  O_NEGATIVE
+}
+
+enum RequestStatus {
+  PENDING
+  IN_PROGRESS
+  FULFILLED
+  CANCELLED
+}
+
+enum UserRole {
+  ADMIN
+  HOSPITAL_STAFF
+  CITY_HEALTH_OFFICE
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  role      UserRole
+  hospitalId String?
+  hospital  Hospital? @relation(fields: [hospitalId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  bloodRequests BloodRequest[]
+}
+
+model Hospital {
+  id        String   @id @default(cuid())
+  name      String
+  address   String
+  phone     String
+  email     String
+  city      String   @default("Olongapo")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  
+  users         User[]
+  bloodRequests BloodRequest[]
+}
+
+model Donor {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  firstName      String
+  lastName       String
+  phone          String
+  address        String
+  barangay       String
+  bloodType      BloodType
+  birthDate      DateTime
+  lastDonation   DateTime?
+  isEligible     Boolean   @default(true)
+  isActive       Boolean   @default(true)
+  emailOptIn     Boolean   @default(true)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  
+  donationHistory DonationHistory[]
+  emailLogs       EmailLog[]
+}
+
+model BloodRequest {
+  id           String        @id @default(cuid())
+  bloodType    BloodType
+  quantity     Int           // in units
+  urgency      String        // LOW, MEDIUM, HIGH, CRITICAL
+  description  String?
+  status       RequestStatus @default(PENDING)
+  requesterId  String
+  requester    User          @relation(fields: [requesterId], references: [id])
+  hospitalId   String
+  hospital     Hospital      @relation(fields: [hospitalId], references: [id])
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  fulfilledAt  DateTime?
+  
+  emailLogs EmailLog[]
+}
+
+model DonationHistory {
+  id             String   @id @default(cuid())
+  donorId        String
+  donor          Donor    @relation(fields: [donorId], references: [id])
+  donationDate   DateTime
+  location       String
+  bloodType      BloodType
+  quantity       Int      @default(1)
+  notes          String?
+  createdAt      DateTime @default(now())
+}
+
+model EmailLog {
+  id              String       @id @default(cuid())
+  donorId         String
+  donor           Donor        @relation(fields: [donorId], references: [id])
+  bloodRequestId  String
+  bloodRequest    BloodRequest @relation(fields: [bloodRequestId], references: [id])
+  sentAt          DateTime     @default(now())
+  emailStatus     String       // SENT, DELIVERED, FAILED, BOUNCED
+  responseStatus  String?      // RESPONDED, NO_RESPONSE
+  respondedAt     DateTime?
+}
+
+model SystemSettings {
+  id                    String @id @default(cuid())
+  key                   String @unique
+  value                 String
+  description           String?
+  updatedAt             DateTime @updatedAt
+}
