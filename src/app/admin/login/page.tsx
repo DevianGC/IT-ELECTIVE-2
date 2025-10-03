@@ -1,9 +1,9 @@
 'use client'
 
-import { useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { Building2, Hospital, Shield } from 'lucide-react'
 import Link from 'next/link'
-import { Shield, Hospital, Building2 } from 'lucide-react'
+import { useRouter } from 'next/navigation'
+import { useState } from 'react'
 
 export default function AdminLogin() {
   const router = useRouter()
@@ -35,7 +35,7 @@ export default function AdminLogin() {
       }
 
       const { user } = await response.json()
-      
+
       // Redirect based on role
       if (user.role === 'CITY_HEALTH_OFFICE') {
         router.push('/admin/analytics')

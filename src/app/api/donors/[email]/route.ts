@@ -1,5 +1,5 @@
-import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
+import { NextRequest, NextResponse } from 'next/server'
 
 export async function GET(
   request: NextRequest,
@@ -7,7 +7,7 @@ export async function GET(
 ) {
   try {
     const email = decodeURIComponent(params.email)
-    
+
     const donor = await prisma.donor.findUnique({
       where: { email }
     })
@@ -57,7 +57,7 @@ export async function PUT(
   try {
     const donorId = params.id
     const body = await request.json()
-    
+
     const {
       phone,
       address,
@@ -69,7 +69,7 @@ export async function PUT(
     // Calculate eligibility if lastDonation is provided
     let isEligible = true
     let lastDonationDate = null
-    
+
     if (lastDonation) {
       lastDonationDate = new Date(lastDonation)
       const daysSinceLastDonation = Math.floor(

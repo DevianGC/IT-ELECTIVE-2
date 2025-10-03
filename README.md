@@ -56,7 +56,7 @@ A centralized blood donor communication system connecting donors, hospitals, and
 - Send alerts to matching donors
 - Track request fulfillment
 
-### For City Health Office  
+### For City Health Office
 - Monitor donor statistics
 - View analytics dashboard
 - Oversee city-wide coordination

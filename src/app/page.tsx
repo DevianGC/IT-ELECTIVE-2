@@ -1,4 +1,4 @@
-import { Heart, MapPin, Users, Shield, Activity, Mail } from 'lucide-react'
+import { Activity, Heart, Mail, MapPin, Shield, Users } from 'lucide-react'
 import Link from 'next/link'
 
 export default function Home() {
@@ -10,7 +10,7 @@ export default function Home() {
             BloodConnect Olongapo
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Centralized blood donor communication system connecting donors, hospitals, and the City Health Office. 
+            Centralized blood donor communication system connecting donors, hospitals, and the City Health Office.
             Saving lives through efficient emergency blood donation coordination.
           </p>
         </div>

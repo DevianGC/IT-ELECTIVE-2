@@ -1,4 +1,4 @@
-export type BloodType = 
+export type BloodType =
   | 'A_POSITIVE'
   | 'A_NEGATIVE'
   | 'B_POSITIVE'

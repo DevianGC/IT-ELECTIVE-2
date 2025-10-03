@@ -1,5 +1,5 @@
 import nodemailer from 'nodemailer'
-import { BloodType, BLOOD_TYPE_LABELS } from './types'
+import { BLOOD_TYPE_LABELS, BloodType } from './types'
 
 const transporter = nodemailer.createTransport({
   host: process.env.EMAIL_SERVER_HOST,
@@ -40,7 +40,7 @@ export function createEmergencyBloodRequestEmail(
 ) {
   const bloodTypeLabel = BLOOD_TYPE_LABELS[bloodType]
   const subject = `🚨 URGENT: Blood Donation Needed - ${bloodTypeLabel} - ${hospitalName}`
-  
+
   const text = `
 Dear ${donorName},
 
@@ -89,12 +89,12 @@ City Health Office Partnership
     </div>
     <div class="content">
       <p>Dear <strong>${donorName}</strong>,</p>
-      
+
       <div class="urgent">
         <h3>Your blood type <strong>${bloodTypeLabel}</strong> is urgently needed!</h3>
         <p>A hospital in Olongapo needs your help to save lives.</p>
       </div>
-      
+
       <div class="details">
         <h3>Request Details:</h3>
         <ul>
@@ -104,7 +104,7 @@ City Health Office Partnership
           <li><strong>Hospital:</strong> ${hospitalName}</li>
         </ul>
       </div>
-      
+
       <div class="details">
         <h3>What to do next:</h3>
         <ol>
@@ -113,7 +113,7 @@ City Health Office Partnership
           <li>Visit the hospital's blood bank as soon as possible</li>
         </ol>
       </div>
-      
+
       <div class="footer">
         <p>Thank you for being a registered blood donor with BloodConnect Olongapo!</p>
         <p><em>This is an automated emergency alert from the City Health Office</em></p>

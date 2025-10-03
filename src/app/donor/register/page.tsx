@@ -1,9 +1,9 @@
 'use client'
 
-import { useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { BLOOD_TYPE_LABELS, BloodType, OLONGAPO_BARANGAYS } from '@/lib/types'
 import Link from 'next/link'
-import { BloodType, BLOOD_TYPE_LABELS, OLONGAPO_BARANGAYS } from '@/lib/types'
+import { useRouter } from 'next/navigation'
+import { useState } from 'react'
 
 export default function DonorRegister() {
   const router = useRouter()
@@ -239,8 +239,8 @@ export default function DonorRegister() {
               <div className="bg-blue-50 border border-blue-200 rounded-md p-4">
                 <h4 className="font-semibold text-blue-800 mb-2">Data Privacy Notice</h4>
                 <p className="text-sm text-blue-700">
-                  Your personal information is protected under the Philippine Data Privacy Act. 
-                  We will only use your data for blood donation coordination and emergency alerts. 
+                  Your personal information is protected under the Philippine Data Privacy Act.
+                  We will only use your data for blood donation coordination and emergency alerts.
                   You can update or delete your information at any time through the donor portal.
                 </p>
               </div>

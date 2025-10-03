@@ -1,11 +1,11 @@
-import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
 import { BloodType } from '@/lib/types'
+import { NextRequest, NextResponse } from 'next/server'
 
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json()
-    
+
     const {
       email,
       firstName,
@@ -42,7 +42,7 @@ export async function POST(request: NextRequest) {
     // Calculate age and eligibility
     const birthDateTime = new Date(birthDate)
     const age = Math.floor((Date.now() - birthDateTime.getTime()) / (1000 * 60 * 60 * 24 * 365.25))
-    
+
     if (age < 18 || age > 65) {
       return NextResponse.json(
         { message: 'Donor must be between 18 and 65 years old' },
@@ -53,7 +53,7 @@ export async function POST(request: NextRequest) {
     // Check eligibility based on last donation
     let isEligible = true
     let lastDonationDate = null
-    
+
     if (lastDonation) {
       lastDonationDate = new Date(lastDonation)
       const daysSinceLastDonation = Math.floor((Date.now() - lastDonationDate.getTime()) / (1000 * 60 * 60 * 24))
@@ -79,7 +79,7 @@ export async function POST(request: NextRequest) {
 
     // Remove sensitive data from response
     const { id, ...donorData } = donor
-    
+
     return NextResponse.json({
       message: 'Donor registered successfully',
       donor: donorData

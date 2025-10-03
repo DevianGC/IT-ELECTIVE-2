@@ -1,9 +1,9 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { BLOOD_TYPE_LABELS, BloodType, OLONGAPO_BARANGAYS } from '@/lib/types'
+import { Calendar, Heart, Mail, MapPin, Phone, User } from 'lucide-react'
 import Link from 'next/link'
-import { Heart, Mail, User, Calendar, MapPin, Phone } from 'lucide-react'
-import { BloodType, BLOOD_TYPE_LABELS, OLONGAPO_BARANGAYS } from '@/lib/types'
+import { useEffect, useState } from 'react'
 
 interface DonorInfo {
   id: string
@@ -44,7 +44,7 @@ export default function DonorPortal() {
 
   const loadDonor = async () => {
     if (!email) return
-    
+
     try {
       const response = await fetch(`/api/donors/${encodeURIComponent(email)}`)
       if (response.ok) {
@@ -105,10 +105,10 @@ export default function DonorPortal() {
 
   const getEligibilityInfo = (lastDonation: string | null) => {
     if (!lastDonation) return { eligible: true, message: 'No previous donation recorded' }
-    
+
     const lastDonationDate = new Date(lastDonation)
     const daysSince = Math.floor((Date.now() - lastDonationDate.getTime()) / (1000 * 60 * 60 * 24))
-    
+
     if (daysSince >= 56) {
       return { eligible: true, message: `Eligible to donate (${daysSince} days since last donation)` }
     } else {
